@@ -1,0 +1,5 @@
+site/downloads/*.exe
+site/downloads/*.msi
+site/downloads/*.zip
+site/latest.json
+site/releases.json
