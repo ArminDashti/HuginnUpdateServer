@@ -1,12 +1,12 @@
 services:
   huginn-update:
-    image: nginx:1.27-alpine
+    image: alpine:3
     mem_limit: 64m
     container_name: huginn-update
     restart: unless-stopped
+    command: ["httpd", "-f", "-p", "80", "-h", "/srv"]
     volumes:
-      - /cloud-admin/docker/huginn-update/site:/usr/share/nginx/html:ro
-      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - /cloud-admin/docker/huginn-update/site:/srv:ro
     expose:
       - "80"
     networks:
