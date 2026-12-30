@@ -1,10 +1,10 @@
 services:
   huginn-update:
-    image: alpine:3
-    mem_limit: 64m
+    image: public.ecr.aws/docker/library/python:3.12-slim
+    mem_limit: 96m
     container_name: huginn-update
     restart: unless-stopped
-    command: ["/bin/busybox", "httpd", "-f", "-p", "80", "-h", "/srv"]
+    command: ["python", "-m", "http.server", "80", "--directory", "/srv"]
     volumes:
       - /cloud-admin/docker/huginn-update/site:/srv:ro
     expose:
@@ -13,7 +13,7 @@ services:
       t3-net:
         aliases: [huginn-update]
     healthcheck:
-      test: ["CMD", "wget", "-q", "-O", "-", "http://127.0.0.1/healthz"]
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1/healthz')\""]
       interval: 15s
       timeout: 5s
       retries: 5
